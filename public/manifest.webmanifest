@@ -1,0 +1,19 @@
+{
+  "name": "Chronicle — Historical Reasoning Environment",
+  "short_name": "Chronicle",
+  "description": "Free, local-first historical reasoning environment. Understand the past. Build the argument.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF8F3",
+  "theme_color": "#173047",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
