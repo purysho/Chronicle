@@ -110,8 +110,10 @@ test('lens: derivative summary shares origin family and is not double-counted', 
 test('atlas: rejects later-as-prior-cause and routes unencoded claims to teacher-review', () => {
   const p001 = OFFICIAL_PREVIEW_PACKS[0];
   const atlasAct = p001.activities.find((a) => a.config.kind === 'relation-graph')!;
+  if (atlasAct.config.kind !== 'relation-graph') {
+    throw new Error('Expected a relation-graph activity in CH-P001');
+  }
   const config = atlasAct.config;
-  assert.equal(config.kind, 'relation-graph');
 
   const checks = evaluateRelationTask(
     [
@@ -137,7 +139,9 @@ test('atlas: rejects later-as-prior-cause and routes unencoded claims to teacher
 test('argument: checks structure only and always routes to teacher-review', () => {
   const p001 = OFFICIAL_PREVIEW_PACKS[0];
   const argAct = p001.activities.find((a) => a.config.kind === 'argument-builder')!;
-  assert.equal(argAct.config.kind, 'argument-builder');
+  if (argAct.config.kind !== 'argument-builder') {
+    throw new Error('Expected an argument-builder activity in CH-P001');
+  }
   const checks = evaluateArgumentStructure(
     {
       claim: 'Voting equality arrived in stages because of war and campaigning.',

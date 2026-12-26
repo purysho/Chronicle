@@ -13,8 +13,9 @@
 - **Private Pack Author:** Guided form creating unreviewed private drafts with fail-closed validation.
 - **Help / Quickstart / Backup:** Full local backup export/restore JSON and confirmed clear-all-local-data control.
 
-## Known limits
-- Storage uses `localStorage` with graceful fallback and explicit backup export/restore (IndexedDB migration planned for v1.0 scale).
-- Release badges and public GitHub Pages URLs are not yet live until the owner pushes to GitHub, enables Pages → GitHub Actions, and tags `v0.1.0`.
-- Unit tests (`tests/core.test.ts`) and Playwright E2E tests (`tests/e2e.spec.js`) are committed in the repo for CI verification.
-- First-time external verification checks: run `npm ci && npm run typecheck && npm test && npm run build && npm run test:e2e`.
+## Known limits & CI notes
+- Storage uses IndexedDB (`chronicle` v1 atomic workspace snapshot) with one-time legacy `localStorage` migration, `localStorage` fallback when IndexedDB is unavailable, and a Strict Guest Mode (`guestNoWrite`) toggle in Help. Help still provides full JSON backup export/restore and confirmed clear-all controls.
+- `package-lock.json` is committed and `@types/node` is pinned in `devDependencies` so `npm ci` and `cache: npm` work in GitHub Actions.
+- Verified in Linux (clean install): `npm ci`, `npm run typecheck`, `npm run validate:content`, `npm test` (10/10), `npm run build`, and `npm run test:e2e` (5/5 in Chromium).
+- GitHub Pages deploys via `.github/workflows/pages.yml` once Settings → Pages → Source is set to **GitHub Actions**; a `v*` tag matching `package.json` version builds release artifacts (`Chronicle.html`, `SHA256SUMS.txt`) without auto-overwriting existing releases.
+- Both packs remain **technical preview (draft)** until independent historical educator and rights review is recorded.

@@ -141,6 +141,18 @@ export function validatePack(input: unknown): Result<Pack, ValidationIssue[]> {
     issues.push({ severity: 'error', code: 'LIMIT_FRAGMENTS', path: 'sources', message: `Fragment count exceeds limit (${CHRONICLE_LIMITS.maxFragments}).` });
   }
 
+  // Validate claims and their evidence references
+  for (const claim of claims) {
+    if (!isValidId(claim.id)) {
+      issues.push({ severity: 'error', code: 'INVALID_CLAIM_ID', path: `claims.${claim.id}`, message: `Invalid claim ID: ${claim.id}` });
+    }
+    for (const ref of claim.evidenceRefs ?? []) {
+      if (!fragmentIds.has(ref.fragmentId)) {
+        issues.push({ severity: 'error', code: 'DANGLING_FRAGMENT_REF', path: `claims.${claim.id}.evidenceRefs`, message: `Claim "${claim.id}" references missing fragment "${ref.fragmentId}".` });
+      }
+    }
+  }
+
   const eventIds = new Set<Id>();
   for (const ev of events) {
     if (!isValidId(ev.id)) {

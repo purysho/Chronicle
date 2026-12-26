@@ -10,3 +10,4 @@
   - Single-source-of-truth release contract (`src/config/release.ts`) and contract test (`tests/release-contract.test.ts`).
   - Content validation CLI script (`scripts/validate-content.mjs`), PWA manifest (`public/manifest.webmanifest`), and vector app icon (`public/icons/icon.svg`).
   - Standard Purysho documentation (`CONTRIBUTING.md`, `SECURITY.md`, `docs/ACCESSIBILITY.md`, `docs/HELP.md`, `docs/DECISIONS.md`, `docs/CONTENT-LICENCE.md`).
+  - Committed `package-lock.json` and `@types/node` so CI `npm ci` and `cache: npm` work; fixed strict TypeScript issues in `src/content/compiler.ts` (claim evidence validation) and `tests/core.test.ts` (narrowed activity configs); added `npm run validate:content` to CI verify.
