@@ -40,7 +40,7 @@ jobs:
         run: |
           node release.mjs --write-sums release-artifacts
           node release.mjs --verify release-artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: chronicle-web
           path: release-artifacts/
@@ -91,7 +91,7 @@ jobs:
         run: ${{ matrix.build }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: chronicle-desktop-${{ matrix.name }}
           path: ${{ matrix.upload }}
