@@ -8,6 +8,7 @@ import {
   APP_VERSION,
   ARTIFACTS,
   CHECKSUMS_FILENAME,
+  DESKTOP_ARTIFACTS,
   releaseDownloadUrl,
 } from '../src/config/release.ts';
 
@@ -18,17 +19,39 @@ test('release contract: APP_VERSION matches package.json', () => {
   assert.equal(APP_VERSION, pkg.version);
 });
 
-test('release contract: browser-first artifact names are pinned', () => {
+test('release contract: browser-first and desktop artifact names are pinned', () => {
   // Literal filenames are part of the contract checked by `node release.mjs --check`.
   assert.deepEqual(
     ARTIFACTS.map((a) => a.filename),
     ['Chronicle.html'],
   );
+  assert.deepEqual(
+    DESKTOP_ARTIFACTS.map((a) => a.filename),
+    [
+      'Chronicle-Setup.exe',
+      'Chronicle-mac-arm64.dmg',
+      'Chronicle-mac-x64.dmg',
+      'Chronicle-linux-x64.AppImage',
+      'Chronicle-linux-x64.deb',
+    ],
+  );
   assert.equal(CHECKSUMS_FILENAME, 'SHA256SUMS.txt');
-  assert.deepEqual(ALL_RELEASE_FILENAMES, ['Chronicle.html', 'SHA256SUMS.txt']);
+  assert.deepEqual(ALL_RELEASE_FILENAMES, [
+    'Chronicle.html',
+    'Chronicle-Setup.exe',
+    'Chronicle-mac-arm64.dmg',
+    'Chronicle-mac-x64.dmg',
+    'Chronicle-linux-x64.AppImage',
+    'Chronicle-linux-x64.deb',
+    'SHA256SUMS.txt',
+  ]);
   assert.equal(
     releaseDownloadUrl('Chronicle.html'),
     'https://github.com/purysho/Chronicle/releases/latest/download/Chronicle.html',
+  );
+  assert.equal(
+    releaseDownloadUrl('Chronicle-Setup.exe'),
+    'https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-Setup.exe',
   );
 });
 

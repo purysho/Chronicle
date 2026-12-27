@@ -9,6 +9,7 @@ Chronicle is a zero-backend, local-first web application. There is no server, no
 - **Local-only storage.** IndexedDB (`chronicle` v1) with a `localStorage` fallback and Strict Guest Mode (`guestNoWrite`) that writes nothing to the device. Browser storage is not encrypted at rest; use Strict Guest Mode on shared devices.
 - **Safe imports and exports.** Prototype-pollution key guards on imported JSON backups, packs and response bundles (`hasDangerousKey`); formula-injection neutralisation for CSV exports (`escapeCsvCell`); safe JSON escaping for script-embedded assignment HTML (`safeJsonForScriptTag`); size limits (`CHRONICLE_LIMITS`).
 - **No remote code.** The app ships no third-party runtime scripts and loads nothing from a CDN.
+- **Desktop shell.** The optional Electron apps (`desktop/main.cjs`, built from `electron-builder.yml`) load the same standalone `Chronicle.html` with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true` and no preload script. The renderer is given no Node access and no permission except clipboard writes; navigation and `window.open` are refused, and only `https:` links are handed to the system browser. The bundled page keeps its `connect-src 'none'` CSP. The installers are unsigned — verify downloads against `SHA256SUMS.txt` from the same Release.
 
 ## Reporting a vulnerability
 

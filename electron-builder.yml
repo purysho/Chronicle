@@ -1,0 +1,80 @@
+# Chronicle desktop packaging (electron-builder).
+# Each platform is built on its own GitHub Actions runner (see
+# .github/workflows/release.yml); installers are unsigned, so Windows
+# SmartScreen and macOS Gatekeeper will ask for confirmation on first launch.
+# Artifact filenames are part of the release contract checked by
+# `npm run check:release` and asserted in tests/desktop.test.ts.
+
+appId: io.github.purysho.chronicle
+productName: Chronicle
+copyright: Copyright (c) 2026 Chronicle contributors (MIT Licence)
+
+directories:
+  output: desktop-dist
+  buildResources: build
+
+# Only the Electron entry point and package.json go into app.asar; the UI is the
+# single-file build copied to resources/Chronicle.html by scripts/prepare-desktop.mjs.
+files:
+  - desktop/main.cjs
+  - package.json
+
+extraResources:
+  - from: desktop/app/Chronicle.html
+    to: Chronicle.html
+
+asar: true
+npmRebuild: false
+electronLanguages:
+  - en-US
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Chronicle-Setup.exe
+
+nsis:
+  # One-click per-user install (no admin prompt, no install directory page).
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Chronicle
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.education
+  # Unsigned build: no Developer ID certificate is used or claimed.
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  artifactName: Chronicle-mac-${arch}.dmg
+
+dmg:
+  title: Chronicle ${version}
+
+linux:
+  icon: build/icon.png
+  executableName: chronicle
+  category: Education
+  synopsis: Local-first historical reasoning environment
+  description: Free, local-first historical reasoning environment for classrooms. Works offline with no accounts, telemetry or network calls.
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  artifactName: Chronicle-linux-x64.${ext}

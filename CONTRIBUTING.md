@@ -21,7 +21,11 @@ npm test
 npm run build
 npm run test:e2e      # needs: npx playwright install --with-deps chromium
 npm run build:standalone
+npm run desktop:prepare
+npm run test:desktop  # Electron smoke test; on headless Linux: xvfb-run -a npm run test:desktop
 ```
+
+If you change anything in `desktop/`, `electron-builder.yml` or the installer filenames, also run `npm run desktop:pack` on your own OS and update the README, `src/config/release.ts`, `release.mjs` and the tests together — `npm run check:release` fails on drift.
 
 If you change preview pack content, also run `npm run review:pack` and commit the regenerated `docs/review/preview-review-pack.html` — `npm test` fails while it is stale. If you change UI or copy, refresh the screenshots with `npm run capture:screenshots` and `npm run capture:brand` and commit the updated images.
 

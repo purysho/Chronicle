@@ -1,6 +1,8 @@
 node_modules/
 dist/
 release-artifacts/
+desktop/app/Chronicle.html
+desktop-dist/
 playwright-report/
 test-results/
 uploads/

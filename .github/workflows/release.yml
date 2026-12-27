@@ -1,4 +1,4 @@
-name: Release (browser-first)
+name: Release (web + desktop)
 
 on:
   push:
@@ -10,7 +10,8 @@ permissions:
   contents: write
 
 jobs:
-  build-artifacts:
+  # Browser-first artifacts: the single-file offline HTML and its checksum.
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,10 +42,82 @@ jobs:
           node release.mjs --verify release-artifacts
       - uses: actions/upload-artifact@v4
         with:
-          name: chronicle-release-artifacts
+          name: chronicle-web
           path: release-artifacts/
-      - name: Publish Release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+          if-no-files-found: error
+
+  # Desktop installers, built natively on each OS. They wrap the exact
+  # Chronicle.html produced by the web job. Builds are unsigned.
+  desktop:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+            build: npx electron-builder --win --publish never
+            upload: |
+              desktop-dist/Chronicle-Setup.exe
+          - os: macos-latest
+            name: macos
+            build: npx electron-builder --mac --publish never
+            upload: |
+              desktop-dist/Chronicle-mac-arm64.dmg
+              desktop-dist/Chronicle-mac-x64.dmg
+          - os: ubuntu-latest
+            name: linux
+            build: npx electron-builder --linux --publish never
+            upload: |
+              desktop-dist/Chronicle-linux-x64.AppImage
+              desktop-dist/Chronicle-linux-x64.deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: chronicle-web
+          path: release-artifacts
+      - name: Prepare desktop app from the standalone build
+        run: node scripts/prepare-desktop.mjs
+      # No code-signing certificates are configured. CSC_IDENTITY_AUTO_DISCOVERY
+      # stops electron-builder from searching the macOS keychain for an identity.
+      - name: Build desktop installers
+        run: ${{ matrix.build }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chronicle-desktop-${{ matrix.name }}
+          path: ${{ matrix.upload }}
+          if-no-files-found: error
+
+  # Tags only: collect every artifact, extend SHA256SUMS.txt to the desktop
+  # installers, and publish a single Release. Refuses to overwrite one.
+  publish:
+    needs: [web, desktop]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: Extend and verify checksums
+        run: |
+          ls -la release-artifacts
+          node release.mjs --append-sums release-artifacts
+          node release.mjs --verify release-artifacts
+      - name: Publish Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -52,6 +125,6 @@ jobs:
             echo "Release $GITHUB_REF_NAME already exists; refusing overwrite."
             exit 1
           fi
-          gh release create "$GITHUB_REF_NAME" release-artifacts/Chronicle.html release-artifacts/SHA256SUMS.txt \
+          gh release create "$GITHUB_REF_NAME" release-artifacts/* \
             --title "Chronicle $GITHUB_REF_NAME" \
-            --notes "Browser-first technical preview release. \`Chronicle.html\` is a single self-contained offline build (double-click to open, no server or network needed); \`SHA256SUMS.txt\` holds its SHA-256 checksum. Preview packs remain draft content pending independent educator and rights review. Verify with \`sha256sum -c SHA256SUMS.txt\`."
+            --notes "Technical preview release with one-click desktop installers and the browser-first offline build. \`Chronicle.html\` is a single self-contained offline file (double-click to open, no server or network needed). \`Chronicle-Setup.exe\` (Windows x64), \`Chronicle-mac-arm64.dmg\` / \`Chronicle-mac-x64.dmg\` (macOS) and \`Chronicle-linux-x64.AppImage\` / \`Chronicle-linux-x64.deb\` (Linux x64) bundle that same file in a desktop shell. The installers are unsigned: Windows SmartScreen and macOS Gatekeeper will ask you to confirm on first launch. \`SHA256SUMS.txt\` holds the SHA-256 checksum of every asset; verify with \`sha256sum -c SHA256SUMS.txt\` (Linux/macOS) or \`Get-FileHash\` (Windows). Preview packs remain draft content pending independent educator and rights review."

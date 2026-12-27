@@ -2,7 +2,8 @@
 /**
  * Generates Chronicle's PWA icons with zero dependencies: a tiny RGBA canvas and
  * a zlib PNG encoder.
- * Outputs: public/icons/icon-192.png, public/icons/icon-512.png
+ * Outputs: public/icons/icon-192.png, public/icons/icon-512.png and the 1024px
+ * desktop packaging icon at build/icon.png (used by electron-builder).
  *
  * The README hero (docs/assets/hero.png) and the 1600x900 repository social
  * preview (public/icons/social-preview.png) are rendered from real production
@@ -179,3 +180,13 @@ for (const size of [192, 512]) {
   fs.writeFileSync(file, encodePng(size, size, canvas.data));
   console.log(`wrote ${path.relative(ROOT, file)} (${size}x${size})`);
 }
+
+// Desktop packaging icon: electron-builder converts this PNG to .ico (Windows)
+// and .icns (macOS) and uses it for the Linux desktop entry.
+const BUILD_DIR = path.join(ROOT, 'build');
+fs.mkdirSync(BUILD_DIR, { recursive: true });
+const desktopSize = 1024;
+const desktopIcon = buildIcon(desktopSize);
+const desktopFile = path.join(BUILD_DIR, 'icon.png');
+fs.writeFileSync(desktopFile, encodePng(desktopSize, desktopSize, desktopIcon.data));
+console.log(`wrote ${path.relative(ROOT, desktopFile)} (${desktopSize}x${desktopSize})`);

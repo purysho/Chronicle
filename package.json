@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Free, local-first historical reasoning environment for classrooms. Understand the past. Build the argument.",
   "license": "MIT",
+  "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,12 +13,15 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:e2e": "playwright test",
+    "test:desktop": "node tests/desktop-smoke.mjs",
     "validate:content": "node scripts/validate-content.mjs",
     "generate:icons": "node scripts/generate-icons.mjs",
     "capture:screenshots": "node scripts/capture-screenshots.mjs",
     "capture:brand": "node scripts/capture-brand.mjs",
     "review:pack": "node scripts/build-review-pack.mjs",
     "build:standalone": "node scripts/build-standalone.mjs",
+    "desktop:prepare": "node scripts/prepare-desktop.mjs",
+    "desktop:pack": "electron-builder --publish never",
     "check:release": "node release.mjs --check"
   },
   "dependencies": {
@@ -30,6 +34,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "typescript": "^5.7.3",
     "vite": "^6.1.0"
   }

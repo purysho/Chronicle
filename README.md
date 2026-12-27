@@ -52,6 +52,9 @@ Regenerate the screenshots with `npm run build`, `npx playwright install chromiu
 
 [![Open live app](https://img.shields.io/badge/Open_live_app-v0.1.0-14675F?style=for-the-badge&labelColor=173047)](https://purysho.github.io/Chronicle/)
 [![Install PWA](https://img.shields.io/badge/Install_PWA-offline_ready-14675F?style=for-the-badge&labelColor=173047)](https://purysho.github.io/Chronicle/)
+[![Windows](https://img.shields.io/badge/Windows-download_.exe-14675F?style=for-the-badge&labelColor=173047&logo=windows&logoColor=white)](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-Setup.exe)
+[![macOS](https://img.shields.io/badge/macOS-download_.dmg-14675F?style=for-the-badge&labelColor=173047&logo=apple&logoColor=white)](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-mac-arm64.dmg)
+[![Linux](https://img.shields.io/badge/Linux-download_.AppImage-14675F?style=for-the-badge&labelColor=173047&logo=linux&logoColor=white)](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-linux-x64.AppImage)
 [![Offline HTML](https://img.shields.io/badge/Offline_HTML-v0.1.0-14675F?style=for-the-badge&labelColor=173047)](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle.html)
 [![Checksums](https://img.shields.io/badge/SHA256SUMS.txt-verify-843E36?style=for-the-badge&labelColor=173047)](https://github.com/purysho/Chronicle/releases/latest/download/SHA256SUMS.txt)
 [![Source](https://img.shields.io/badge/Source-purysho%2FChronicle-173047?style=for-the-badge&labelColor=173047&logo=github&logoColor=white)](https://github.com/purysho/Chronicle)
@@ -62,22 +65,25 @@ Regenerate the screenshots with `npm run build`, `npx playwright install chromiu
 | Option | What you get | First step |
 |---|---|---|
 | **Live web app (PWA)** — one click | Always-current app; **Install app** in the address bar (Chrome/Edge) or Share → Add to Home Screen (iPhone/iPad). Works offline after the first load. | Open [purysho.github.io/Chronicle](https://purysho.github.io/Chronicle/); the in-app **Install app** button appears whenever the browser offers a one-click install. |
+| **Windows installer** — one click | [Chronicle-Setup.exe](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-Setup.exe) — per-user installer for Windows 10/11 (x64) with Start-menu and desktop shortcuts; no admin prompt. Bundles the offline app, so no browser is needed. **Unsigned.** | Download, then verify it (below). If SmartScreen appears, choose **More info → Run anyway**. |
+| **macOS disk image** | [Chronicle-mac-arm64.dmg](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-mac-arm64.dmg) for Apple silicon, [Chronicle-mac-x64.dmg](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-mac-x64.dmg) for Intel. Open the DMG and drag Chronicle into Applications. **Unsigned.** | After the first launch is blocked, right-click (or Control-click) **Chronicle → Open**, then confirm **Open** once. |
+| **Linux** | [Chronicle-linux-x64.AppImage](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-linux-x64.AppImage) (portable: make it executable, then double-click) or [Chronicle-linux-x64.deb](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-linux-x64.deb) (Debian/Ubuntu x64, installs into the applications menu). **Unsigned.** | On Ubuntu 24.04+ the AppImage needs `libfuse2t64`; if it still does not start, install the `.deb` instead. |
 | **Offline HTML** — one file | Self-contained `Chronicle.html` with every style and script inlined. Double-click to open; no server, install or network needed. Ideal for a USB stick or shared drive. | Download [Chronicle.html](https://github.com/purysho/Chronicle/releases/latest/download/Chronicle.html) and verify it (below). |
-| **Checksums** | [SHA256SUMS.txt](https://github.com/purysho/Chronicle/releases/latest/download/SHA256SUMS.txt) — SHA-256 for every published artifact, generated and re-verified in CI. | Compare before opening a downloaded copy. |
+| **Checksums** | [SHA256SUMS.txt](https://github.com/purysho/Chronicle/releases/latest/download/SHA256SUMS.txt) — SHA-256 for every published artifact (web and desktop), generated and re-verified in CI. | Compare before opening a downloaded copy. |
 | **GitHub Desktop** | Full source on your computer, editable and runnable locally. | Open the repository in GitHub Desktop via **Help → One-click install & offline use → Open in GitHub Desktop** inside the app, or clone `https://github.com/purysho/Chronicle.git`. |
 | **Fork** | Your own copy and URL. | Fork the repo, then enable **Settings → Pages → Source: GitHub Actions** in your fork. |
 
-There are **no desktop installers and no signed binaries** in `v0.1.0`; the browser app and the single offline HTML file are the complete distribution. The same filenames appear in [`.github/workflows/release.yml`](.github/workflows/release.yml), [`scripts/build-standalone.mjs`](scripts/build-standalone.mjs), [`src/config/release.ts`](src/config/release.ts) (which drives the in-app install panel), this README, [`docs/release.md`](docs/release.md) and [`tests/release-contract.test.ts`](tests/release-contract.test.ts). Run `npm run check:release` to detect drift.
+**The desktop installers are unsigned.** They are built by GitHub Actions on native Windows, macOS and Linux runners from [`electron-builder.yml`](electron-builder.yml) and wrap the exact `Chronicle.html` from the same Release in a minimal Electron shell: the page runs sandboxed with no Node access, no preload script and no network permissions, and external links open in your system browser. No code-signing certificate is configured, so Windows SmartScreen and macOS Gatekeeper will show their standard warning on first launch — that warning is expected for these preview builds, so compare the file's SHA-256 against `SHA256SUMS.txt` first. The installers are **built by the release workflow, not committed**; if a desktop link returns **404**, the matching `v0.1.0` Release has not been published yet. The same filenames appear in [`.github/workflows/release.yml`](.github/workflows/release.yml), [`electron-builder.yml`](electron-builder.yml), [`scripts/build-standalone.mjs`](scripts/build-standalone.mjs), [`scripts/prepare-desktop.mjs`](scripts/prepare-desktop.mjs), [`src/config/release.ts`](src/config/release.ts) (which drives the in-app install panel), this README, [`docs/release.md`](docs/release.md), [`tests/release-contract.test.ts`](tests/release-contract.test.ts) and [`tests/desktop.test.ts`](tests/desktop.test.ts). Run `npm run check:release` to detect drift.
 
-**Verify your download.** Compare the SHA-256 of `Chronicle.html` with the matching line in `SHA256SUMS.txt` from the same Release:
+**Verify your download.** Compare the SHA-256 of every downloaded file with its matching line in `SHA256SUMS.txt` from the same Release:
 
 | Platform | Command |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Chronicle.html -Algorithm SHA256` |
-| macOS | `shasum -a 256 Chronicle.html` |
-| Linux | `sha256sum -c SHA256SUMS.txt` (in a folder holding both files) |
+| Windows (PowerShell) | `Get-FileHash .\Chronicle-Setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Chronicle-mac-arm64.dmg` |
+| Linux | `sha256sum -c SHA256SUMS.txt` (in a folder holding the downloads and the checksum file) |
 
-> Maintainers: the release workflow runs on `workflow_dispatch` (candidate artifacts only — never a Release) and on `v*` tags (verifies the tag matches `package.json`, refuses to overwrite an existing Release, builds the single-file HTML, generates and verifies `SHA256SUMS.txt`, then publishes). See [`docs/release.md`](docs/release.md).
+> Maintainers: the release workflow runs on `workflow_dispatch` (candidate artifacts only — never a Release) and on `v*` tags (verifies the tag matches `package.json`, refuses to overwrite an existing Release, builds the single-file HTML, builds the desktop installers on Windows, macOS and Linux runners, extends and verifies `SHA256SUMS.txt`, then publishes one Release). See [`docs/release.md`](docs/release.md).
 
 ## Everyday use
 
@@ -135,6 +141,9 @@ npm test                # Node test runner: core engines, release contract, revi
 npm run validate:content
 npm run build           # production bundle in dist/ (+ dist/sw.js)
 npm run build:standalone # single-file offline HTML → release-artifacts/Chronicle.html
+npm run desktop:prepare # copy release-artifacts/Chronicle.html into desktop/app/ for the Electron wrapper
+npm run desktop:pack    # electron-builder: unsigned installer for the current OS in desktop-dist/
+npm run test:desktop    # Electron smoke test (needs a display; use xvfb-run -a on headless Linux)
 npm run check:release   # assert the release contract strings agree across repo files
 npm run test:e2e        # Playwright against dist/ served by scripts/serve-dist.mjs (build first)
 npm run generate:icons  # regenerate the PNG PWA icons (pure Node)
@@ -145,9 +154,14 @@ npm run review:pack     # regenerate docs/review/preview-review-pack.html from s
 
 The screenshot and brand scripts need Chromium once: `npx playwright install --with-deps chromium`.
 
+Desktop packaging uses Electron 45 and electron-builder 26. `npm run desktop:pack` builds only for the OS you run it on (Windows NSIS installer, macOS DMG, Linux AppImage + `.deb`), and nothing is code-signed. The release workflow builds all three on native GitHub runners instead.
+
 ### Project layout
 
 ```
+desktop/         main.cjs — sandboxed Electron shell that loads the standalone Chronicle.html (no Node access for the page)
+electron-builder.yml  desktop packaging targets and installer filenames for Windows, macOS and Linux
+build/           icon.png (1024px packaging icon, generated by npm run generate:icons)
 src/core/        temporal engine, canonical JSON/SHA-256 hashing, shared types, limits
 src/engines/     atlas, lens, contrast, argument
 src/learning/    intervention engine (candidate observations, optional probes)
@@ -156,9 +170,9 @@ src/storage/     IndexedDB backend, legacy migration fallback, repository helper
 src/export/      assignment/response/HTML/CSV export and download helpers
 src/pwa/         install + offline-readiness hook
 src/app/         React UI (Teacher Studio, Student Player, Classroom, Author, Coverage, Help)
-scripts/         serve-dist, icon generator, screenshot + brand capture, content validation, review pack, standalone build
+scripts/         serve-dist, icon generator, screenshot + brand capture, content validation, review pack, standalone build, desktop prepare
   templates/     brand.html (README hero 1600×720, social preview 1600×900)
-tests/           Node test suites + Playwright e2e spec
+tests/           Node test suites, Playwright e2e spec and Electron desktop smoke test
 docs/            decisions, help, release contract, accessibility, pilot kit, content licence
   assets/        hero.png (README hero)
   review/        preview-review-pack.html (generated) + review process
@@ -167,9 +181,9 @@ docs/            decisions, help, release contract, accessibility, pilot kit, co
 
 ### Continuous integration
 
-- **CI** (`.github/workflows/ci.yml`): `npm ci` → typecheck → content validation → release contract check → unit tests → build → standalone build; then a separate job installs Chromium with `npx playwright install --with-deps chromium` and runs `npm run test:e2e` against the production `dist/`.
+- **CI** (`.github/workflows/ci.yml`): `npm ci` → typecheck → content validation → release contract check → unit tests → build → standalone build; then a separate job installs Chromium with `npx playwright install --with-deps chromium` and runs `npm run test:e2e` against the production `dist/`, and a `desktop-smoke` job launches the Electron shell under `xvfb-run` and runs `npm run test:desktop`.
 - **Deploy GitHub Pages** (`.github/workflows/pages.yml`): builds and deploys `dist/` to <https://purysho.github.io/Chronicle/> from `main`. Repository setting **Pages → Source: GitHub Actions** is a one-time owner action.
-- **Release (browser-first)** (`.github/workflows/release.yml`): on a `v*` tag, builds `Chronicle.html`, writes and verifies `SHA256SUMS.txt`, and publishes the GitHub Release without overwriting an existing one.
+- **Release (web + desktop)** (`.github/workflows/release.yml`): on a `v*` tag, builds `Chronicle.html` and `SHA256SUMS.txt`, builds the Windows, macOS and Linux installers on native runners from that same file, extends and verifies the checksums, and publishes one GitHub Release without overwriting an existing one.
 
 ## Documentation
 

@@ -99,6 +99,39 @@ export function InstallPanel({ pwa }: InstallPanelProps) {
         </a>
       </div>
 
+      <div className="stack-sm" aria-label="Desktop installers">
+        <p className="small" style={{ marginBottom: 0 }}>
+          <strong>Desktop apps (Windows, macOS, Linux).</strong> One-click installers that bundle the same offline{' '}
+          <code>Chronicle.html</code>. They are <strong>unsigned</strong> builds made by GitHub Actions on each platform:
+          Windows SmartScreen may ask you to confirm, and macOS needs right-click → Open on first launch. No account,
+          telemetry or network access is added.
+        </p>
+        <div className="btn-row">
+          <a className="btn" href={releaseDownloadUrl('Chronicle-Setup.exe')} target="_blank" rel="noopener noreferrer">
+            Windows installer (.exe)
+          </a>
+          <a className="btn" href={releaseDownloadUrl('Chronicle-mac-arm64.dmg')} target="_blank" rel="noopener noreferrer">
+            macOS Apple silicon (.dmg)
+          </a>
+          <a className="btn" href={releaseDownloadUrl('Chronicle-mac-x64.dmg')} target="_blank" rel="noopener noreferrer">
+            macOS Intel (.dmg)
+          </a>
+        </div>
+        <div className="btn-row">
+          <a
+            className="btn"
+            href={releaseDownloadUrl('Chronicle-linux-x64.AppImage')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Linux AppImage
+          </a>
+          <a className="btn" href={releaseDownloadUrl('Chronicle-linux-x64.deb')} target="_blank" rel="noopener noreferrer">
+            Linux .deb package
+          </a>
+        </div>
+      </div>
+
       <div className="btn-row">
         <a className="btn" href={GITHUB_DESKTOP_URL}>
           Open in GitHub Desktop
@@ -127,8 +160,9 @@ export function InstallPanel({ pwa }: InstallPanelProps) {
         </a>{' '}
         and the same filenames are verified by <code>npm run check:release</code>. If a link returns 404, the release may
         still be publishing or that asset is missing — the live web app works offline in the meantime. <code>Chronicle.html</code>{' '}
-        is a single self-contained file: double-click to open it, no server or network needed. No signature is claimed; compare
-        its SHA-256 with <code>{CHECKSUMS_FILENAME}</code> from the same Release.
+        is a single self-contained file: double-click to open it, no server or network needed. No code signature is claimed
+        for any download; compare every file's SHA-256 with <code>{CHECKSUMS_FILENAME}</code> from the same Release before
+        opening it.
       </p>
     </section>
   );

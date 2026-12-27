@@ -5,8 +5,9 @@ Chronicle is a free, local-first historical reasoning environment. There are no 
 ## Getting started
 
 1. **Live web app (PWA):** open <https://purysho.github.io/Chronicle/>. In Chrome or Edge, click the install icon in the address bar (or the in-app **Install app** button if it appears) to install it as an app. It keeps working offline after the first load.
-2. **Offline HTML:** download `Chronicle.html` from the latest GitHub Release, verify it against `SHA256SUMS.txt`, and double-click it. No server needed.
-3. **Inside the app:** the top bar switches between **Teacher Studio**, **Student Player**, **Classroom**, **Author**, **Coverage** and **Help**.
+2. **Desktop app (Windows, macOS, Linux):** download the installer for your computer from the latest GitHub Release (`Chronicle-Setup.exe`, `Chronicle-mac-arm64.dmg` / `Chronicle-mac-x64.dmg`, `Chronicle-linux-x64.AppImage` / `Chronicle-linux-x64.deb`), verify it against `SHA256SUMS.txt`, then run it. The desktop apps bundle the same offline app and are **unsigned**, so Windows SmartScreen and macOS Gatekeeper ask you to confirm the first launch.
+3. **Offline HTML:** download `Chronicle.html` from the latest GitHub Release, verify it against `SHA256SUMS.txt`, and double-click it. No server needed.
+4. **Inside the app:** the top bar switches between **Teacher Studio**, **Student Player**, **Classroom**, **Author**, **Coverage** and **Help**.
 
 ## Teacher workflow
 
@@ -70,14 +71,18 @@ Project a frozen revision for the whole class. The screen shows a "No student da
 
 ## Install & offline (Help panel)
 
-The bottom of **Help** has the one-click install and offline panel: install as an app, open the live site, download `Chronicle.html` / `SHA256SUMS.txt` (they 404 until the `v0.1.0` Release is published), open the source in GitHub Desktop, fork, or copy the `git clone` command.
+The bottom of **Help** has the one-click install and offline panel: install as a PWA, open the live site, download the Windows, macOS (Apple silicon / Intel) and Linux (AppImage / `.deb`) installers, download `Chronicle.html` / `SHA256SUMS.txt` (all release links return 404 until the `v0.1.0` Release is published), open the source in GitHub Desktop, fork, or copy the `git clone` command. The desktop installers are unsigned builds produced by GitHub Actions; nothing on the page is code-signed.
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
 | The install button does not appear | Install prompts appear only in Chromium-based browsers over HTTPS (or localhost). Use the address-bar install icon, or Share → Add to Home Screen on iPhone/iPad, or `Chronicle.html`. |
-| A download link returns 404 | The `v0.1.0` Release has not been published yet (or is still publishing). Use the live web app or build `Chronicle.html` locally with `npm run build && npm run build:standalone`. |
+| A download link returns 404 | The `v0.1.0` Release has not been published yet (or it is still publishing). Use the live web app, build `Chronicle.html` locally with `npm run build && npm run build:standalone`, or build a desktop installer on your own computer with `npm run desktop:prepare && npm run desktop:pack`. |
+| Windows shows "Windows protected your PC" when I run `Chronicle-Setup.exe` | The installer is unsigned. Compare its SHA-256 with `SHA256SUMS.txt` from the same Release, then choose **More info → Run anyway**. |
+| macOS says Chronicle cannot be opened or is damaged | The app is unsigned and quarantined. Right-click (Control-click) **Chronicle → Open**, confirm **Open**, or allow it in **System Settings → Privacy & Security**. |
+| The Linux AppImage does not start | On Ubuntu 24.04+ install `libfuse2t64` (or `libfuse2` on 22.04), or use the `.deb` package instead, which installs into the applications menu. |
+| Does the desktop app send anything to the network? | No. It loads the bundled `Chronicle.html` with no Node access and no network permissions; its content security policy sets `connect-src 'none'`. Links you click open in your normal browser. |
 | Nothing is saved between sessions | Check that **Strict Guest Mode** is off in Help, and that the browser is not clearing site data in private/incognito mode. |
 | An imported response is rejected | It failed validation (wrong `kind`, missing fields, or a dangerous key). Export a fresh response from Student Player and try again. |
 | The app looks unstyled after copying files | Use `npm run build` and serve `dist/` (or open `Chronicle.html`), not the source `index.html`. |

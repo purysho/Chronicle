@@ -65,6 +65,18 @@ test('Help shows the one-click install and offline panel with release artifact l
     'https://purysho.github.io/Chronicle/',
   );
   await expect(page.getByRole('link', { name: 'Open in GitHub Desktop', exact: true })).toBeVisible();
+
+  // Desktop installers for Windows, macOS and Linux link to the same Release contract.
+  for (const filename of [
+    'Chronicle-Setup.exe',
+    'Chronicle-mac-arm64.dmg',
+    'Chronicle-mac-x64.dmg',
+    'Chronicle-linux-x64.AppImage',
+    'Chronicle-linux-x64.deb',
+  ]) {
+    await expect(page.locator(`a[href$="/releases/latest/download/${filename}"]`).first()).toBeVisible();
+  }
+  await expect(page.getByText(/They are unsigned/i)).toBeVisible();
 });
 
 test('registers the offline service worker and serves the PWA manifest with PNG icons', async ({ page }) => {
