@@ -6,6 +6,8 @@ import {
   type ChronicleBackupBundle,
   type StorageBackend,
 } from '../storage/repository.ts';
+import type { PwaInstallState } from '../pwa/usePwaInstall.ts';
+import { InstallPanel } from './components/InstallPanel.tsx';
 
 interface HelpViewProps {
   storageBackend: StorageBackend;
@@ -14,6 +16,7 @@ interface HelpViewProps {
   backupSnapshot: ChronicleBackupBundle;
   onRestoreBackup: (bundle: ChronicleBackupBundle) => void;
   onClearedAll: () => void;
+  pwa: PwaInstallState;
 }
 
 export function HelpView({
@@ -23,6 +26,7 @@ export function HelpView({
   backupSnapshot,
   onRestoreBackup,
   onClearedAll,
+  pwa,
 }: HelpViewProps) {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -146,6 +150,8 @@ export function HelpView({
           )}
         </div>
       </section>
+
+      <InstallPanel pwa={pwa} />
     </div>
   );
 }

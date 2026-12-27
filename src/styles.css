@@ -220,6 +220,18 @@ p {
   color: #ffffff;
 }
 
+.nav-tab.nav-install {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: var(--teal);
+}
+
+.nav-tab.nav-install:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
 .status-strip {
   background: var(--surface-tint);
   border-bottom: 1px solid var(--border);

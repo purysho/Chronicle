@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chronicle brand cards</title>
+<!--
+  Source template for the README hero (1600×720) and the repository social
+  preview (1600×900). Rendered to PNG by `npm run capture:brand` using the
+  real production-build screenshot docs/screenshots/student-player.jpg.
+  No external fonts or network requests: system fonts and repository-local
+  images only.
+-->
+<style>
+  :root {
+    --navy: #173047;
+    --cream: #FAF8F3;
+    --paper: #FFFFFF;
+    --teal: #14675F;
+    --brass: #D6A34A;
+    --amber-soft: #F7EDD6;
+    --amber-ink: #6B4A10;
+    --warning: #843E36;
+    --warning-soft: #F8E9E6;
+    --teal-soft: #E4F0EE;
+    --muted: #4A5F72;
+    --border: #D6D0C2;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'DejaVu Serif', serif;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;
+    --mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #3a3a3a; }
+  body { font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+  .card {
+    position: relative;
+    width: 1600px;
+    overflow: hidden;
+    background: var(--cream);
+    color: var(--navy);
+  }
+  .card + .card { margin-top: 40px; }
+  .hero { height: 720px; }
+  .social { height: 900px; }
+
+  /* Faint ledger ruling, fading out behind the screenshot stage. */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(23, 48, 71, 0.065) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 48, 71, 0.065) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 46%, transparent 74%);
+    mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 46%, transparent 74%);
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: rgba(20, 103, 95, 0.11);
+    left: -230px;
+    bottom: -280px;
+  }
+  .topbar { position: absolute; top: 0; left: 0; right: 0; height: 12px; background: var(--navy); }
+  .topbar::after { content: ''; position: absolute; left: 72px; top: 0; width: 132px; height: 12px; background: var(--brass); }
+
+  .inner { position: relative; z-index: 1; display: grid; height: 100%; align-items: center; }
+  .hero .inner { grid-template-columns: 640px 1fr; column-gap: 52px; padding: 64px 64px 56px 72px; }
+  .social .inner { grid-template-columns: 660px 1fr; column-gap: 50px; padding: 84px 64px 72px 76px; }
+
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand .mark { display: block; width: 68px; height: 68px; border-radius: 15px; box-shadow: 0 10px 24px -12px rgba(23, 48, 71, 0.55); }
+  .social .brand .mark { width: 78px; height: 78px; border-radius: 17px; }
+  .brand .word { font-family: var(--serif); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -0.01em; }
+  .social .brand .word { font-size: 46px; }
+  .brand .kicker { margin-top: 6px; font-size: 15.5px; color: var(--muted); letter-spacing: 0.01em; }
+  .social .brand .kicker { font-size: 17px; }
+
+  h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.018em; margin: 0; color: var(--navy); }
+  .hero h1 { font-size: 56px; line-height: 1.08; margin-top: 36px; max-width: 620px; }
+  .social h1 { font-size: 64px; line-height: 1.07; margin-top: 44px; max-width: 650px; }
+
+  .lede { color: var(--muted); margin: 0; }
+  .hero .lede { font-size: 20px; line-height: 1.52; margin-top: 24px; max-width: 600px; }
+  .social .lede { font-size: 22px; line-height: 1.52; margin-top: 30px; max-width: 620px; }
+  .lede em { font-style: normal; color: var(--navy); font-weight: 600; }
+
+  .points { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 26px 0 0; }
+  .social .points { margin-top: 32px; gap: 12px; }
+  .points li {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--navy);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px 8px 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .social .points li { font-size: 17px; padding: 10px 19px 10px 15px; }
+  .points li::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--teal); }
+  .points li:nth-child(2)::before { background: var(--brass); border-radius: 50%; }
+  .points li:nth-child(3)::before { background: var(--navy); }
+
+  .url-line { margin-top: 34px; display: flex; align-items: center; gap: 12px; color: var(--teal); font-weight: 700; font-size: 22px; letter-spacing: 0.005em; }
+  .url-line::before { content: ''; width: 34px; height: 3px; border-radius: 2px; background: var(--brass); }
+
+  /* Right side: real production screenshot in a browser frame with a scoped-check trace. */
+  .stage { position: relative; align-self: stretch; }
+  .browser {
+    position: absolute;
+    right: 0;
+    width: 700px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid rgba(23, 48, 71, 0.16);
+    box-shadow: 0 34px 64px -30px rgba(23, 48, 71, 0.5), 0 10px 24px -14px rgba(23, 48, 71, 0.22);
+  }
+  .hero .browser { top: 22px; }
+  .social .browser { top: 44px; width: 720px; }
+  .chrome { position: relative; display: flex; align-items: center; justify-content: center; height: 44px; background: #ECE8DC; border-bottom: 1px solid rgba(23, 48, 71, 0.1); }
+  .social .chrome { height: 48px; }
+  .dots { position: absolute; left: 18px; display: flex; gap: 7px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(23, 48, 71, 0.22); }
+  .rack { font-family: var(--sans); font-size: 14px; color: var(--muted); background: var(--paper); border: 1px solid rgba(23, 48, 71, 0.08); border-radius: 999px; padding: 5px 20px; letter-spacing: 0.01em; }
+  .social .rack { font-size: 15px; padding: 6px 24px; }
+  .shot { display: block; width: 100%; height: auto; }
+
+  .trace {
+    position: absolute;
+    right: -10px;
+    width: 468px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px 22px 17px;
+    box-shadow: 0 26px 48px -24px rgba(23, 48, 71, 0.45), 0 6px 14px -8px rgba(23, 48, 71, 0.16);
+  }
+  .hero .trace { bottom: 6px; }
+  .social .trace { bottom: 30px; width: 492px; padding: 22px 26px 20px; }
+  .trace-head { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .trace-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; }
+  .trace-row + .trace-row { border-top: 1px solid rgba(23, 48, 71, 0.1); }
+  .trace-row code { font-family: var(--mono); font-size: 17px; color: var(--navy); letter-spacing: -0.01em; white-space: nowrap; }
+  .social .trace-row code { font-size: 19px; }
+  .tag { flex: none; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 5px 11px; line-height: 1.2; white-space: nowrap; }
+  .social .tag { font-size: 14px; padding: 6px 12px; }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(20, 103, 95, 0.35); }
+  .tag-warn { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(132, 62, 54, 0.38); }
+  .tag-ghost { background: var(--paper); color: var(--muted); border: 1px solid var(--border); }
+
+  .footnote { position: absolute; left: 72px; bottom: 26px; z-index: 1; font-size: 14px; color: var(--muted); letter-spacing: 0.01em; }
+  .footnote strong { color: var(--navy); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- README hero: 1600 × 720 -->
+<section id="hero" class="card hero" aria-label="Chronicle hero card">
+  <div class="topbar"></div>
+  <div class="inner">
+    <div class="copy">
+      <div class="brand">
+        <img class="mark" src="../../public/icons/icon.svg" alt="">
+        <div>
+          <div class="word">Chronicle</div>
+          <div class="kicker">Historical reasoning environment</div>
+        </div>
+      </div>
+      <h1>Understand the past. Build the argument.</h1>
+      <p class="lede">A free, local-first history workbench that checks chronology and intervals exactly, ties claims and sources to evidence, and proposes <em>candidate</em> patterns for teacher review — never auto-grading an essay.</p>
+      <ul class="points">
+        <li>Chronology without year zero</li>
+        <li>Provenance &amp; origin families</li>
+        <li>Offline PWA · zero accounts</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="browser">
+        <div class="chrome">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="rack">purysho.github.io/Chronicle</span>
+        </div>
+        <img class="shot" src="../../docs/screenshots/student-player.jpg" alt="">
+      </div>
+      <div class="trace">
+        <div class="trace-head">Scoped check feedback</div>
+        <div class="trace-row"><code>1918 → 1928</code><span class="tag tag-teal">✓ Supported</span></div>
+        <div class="trace-row"><code>1928 → 1918 · prior cause</code><span class="tag tag-warn">! Conflict</span></div>
+        <div class="trace-row"><code>Unencoded claims</code><span class="tag tag-ghost">✎ Teacher review</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Repository social preview: 1600 × 900 -->
+<section id="social" class="card social" aria-label="Chronicle social preview">
+  <div class="topbar"></div>
+  <div class="inner">
+    <div class="copy">
+      <div class="brand">
+        <img class="mark" src="../../public/icons/icon.svg" alt="">
+        <div>
+          <div class="word">Chronicle</div>
+          <div class="kicker">Historical reasoning environment</div>
+        </div>
+      </div>
+      <h1>Understand the past. Build the argument.</h1>
+      <p class="lede">A free, local-first history workbench that checks chronology and intervals exactly, ties claims and sources to evidence, and proposes <em>candidate</em> patterns for teacher review — never auto-grading an essay.</p>
+      <ul class="points">
+        <li>Chronology without year zero</li>
+        <li>Provenance &amp; origin families</li>
+        <li>Offline PWA · zero accounts</li>
+      </ul>
+      <div class="url-line">purysho.github.io/Chronicle</div>
+    </div>
+    <div class="stage">
+      <div class="browser">
+        <div class="chrome">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="rack">purysho.github.io/Chronicle</span>
+        </div>
+        <img class="shot" src="../../docs/screenshots/student-player.jpg" alt="">
+      </div>
+      <div class="trace">
+        <div class="trace-head">Scoped check feedback</div>
+        <div class="trace-row"><code>1918 → 1928</code><span class="tag tag-teal">✓ Supported</span></div>
+        <div class="trace-row"><code>1928 → 1918 · prior cause</code><span class="tag tag-warn">! Conflict</span></div>
+        <div class="trace-row"><code>Unencoded claims</code><span class="tag tag-ghost">✎ Teacher review</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

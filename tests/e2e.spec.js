@@ -46,3 +46,47 @@ test('opens Coverage manifest and shows pack review status and diagnostic rules'
   await expect(page.getByText('British parliamentary suffrage')).toBeVisible();
   await expect(page.getByText('CH-R01')).toBeVisible();
 });
+
+test('Help shows the one-click install and offline panel with release artifact links', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /One-click install & offline use/i })).toBeVisible();
+  await expect(page.getByText(/Offline cache:/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download offline HTML', exact: true })).toHaveAttribute(
+    'href',
+    /releases\/latest\/download\/Chronicle\.html$/,
+  );
+  await expect(page.getByRole('link', { name: 'SHA256SUMS.txt', exact: true })).toHaveAttribute(
+    'href',
+    /releases\/latest\/download\/SHA256SUMS\.txt$/,
+  );
+  await expect(page.getByRole('link', { name: 'Open live web app', exact: true })).toHaveAttribute(
+    'href',
+    'https://purysho.github.io/Chronicle/',
+  );
+  await expect(page.getByRole('link', { name: 'Open in GitHub Desktop', exact: true })).toBeVisible();
+});
+
+test('registers the offline service worker and serves the PWA manifest with PNG icons', async ({ page }) => {
+  await page.goto('/');
+  const state = await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return 'unsupported';
+    const timeout = new Promise((resolve) => setTimeout(() => resolve('timeout'), 8000));
+    const ready = navigator.serviceWorker.ready.then((reg) => (reg.active ? 'active' : 'registered'));
+    return Promise.race([ready, timeout]);
+  });
+  expect(state).toBe('active');
+
+  const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
+  expect(manifestHref).toContain('manifest.webmanifest');
+  const res = await page.request.get('/manifest.webmanifest');
+  expect(res.ok()).toBeTruthy();
+  const manifest = await res.json();
+  expect(manifest.icons.some((icon) => icon.src.endsWith('icon-192.png'))).toBe(true);
+  expect(manifest.icons.some((icon) => icon.src.endsWith('icon-512.png'))).toBe(true);
+
+  for (const asset of ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/social-preview.png', '/sw.js']) {
+    const r = await page.request.get(asset);
+    expect(r.ok(), `${asset} should be served`).toBeTruthy();
+  }
+});

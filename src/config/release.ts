@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the Chronicle browser-first release contract.
- * Mirrored by: .github/workflows/release.yml, docs/release.md, README.md,
- * and tests/release-contract.test.ts.
+ * Mirrored by: .github/workflows/release.yml, release.mjs, docs/release.md,
+ * README.md (download badges) and tests/release-contract.test.ts.
  */
 export const APP_VERSION = '0.1.0';
 export const APP_NAME = 'Chronicle';
@@ -9,6 +9,10 @@ export const REPO_SLUG = 'purysho/Chronicle';
 export const REPO_URL = `https://github.com/${REPO_SLUG}`;
 export const LIVE_URL = 'https://purysho.github.io/Chronicle/';
 export const RELEASES_LATEST_URL = `${REPO_URL}/releases/latest/download`;
+export const FORK_URL = `${REPO_URL}/fork`;
+export const ISSUES_URL = `${REPO_URL}/issues`;
+export const CLONE_URL = `${REPO_URL}.git`;
+export const GITHUB_DESKTOP_URL = `x-github-client://openRepo/${REPO_URL}`;
 
 export interface ArtifactDef {
   id: string;
@@ -19,10 +23,10 @@ export interface ArtifactDef {
 
 export const ARTIFACTS: ArtifactDef[] = [
   {
-    id: 'standalone-html',
-    label: 'Browser-first release snapshot',
+    id: 'offline-html',
+    label: 'Chronicle offline HTML (single file)',
     filename: 'Chronicle.html',
-    note: 'Single built HTML snapshot of dist/index.html for offline preview and archiving.',
+    note: 'Self-contained offline build with inlined styles and scripts — double-click to open, no server or network needed.',
   },
 ];
 

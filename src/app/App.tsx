@@ -20,6 +20,7 @@ import type {
   ResponseBundle,
   TeacherReviewEntry,
 } from '../core/types.ts';
+import { usePwaInstall } from '../pwa/usePwaInstall.ts';
 import { ClassroomMode } from './ClassroomMode.tsx';
 import { CoverageView } from './CoverageView.tsx';
 import { HelpView } from './HelpView.tsx';
@@ -40,6 +41,7 @@ export function App() {
   const [storageBackend, setStorageBackend] = useState<StorageBackend>('indexeddb');
   const [storageNotice, setStorageNotice] = useState<string | null>(null);
   const hydratedRef = useRef(false);
+  const pwa = usePwaInstall();
 
   // Hydrate from IndexedDB (with one-time migration from legacy localStorage keys)
   useEffect(() => {
@@ -281,6 +283,16 @@ export function App() {
             >
               Help
             </button>
+            {pwa.canInstall && (
+              <button
+                type="button"
+                className="nav-tab nav-install"
+                onClick={() => void pwa.promptInstall()}
+                title="Install Chronicle as an offline app"
+              >
+                ↓ Install app
+              </button>
+            )}
           </nav>
         </div>
       </header>
@@ -368,6 +380,7 @@ export function App() {
             }}
             onRestoreBackup={handleRestoreBackup}
             onClearedAll={handleClearedAll}
+            pwa={pwa}
           />
         )}
       </div>

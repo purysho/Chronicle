@@ -29,13 +29,16 @@ jobs:
           fi
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run validate:content
       - run: npm test
+      - run: npm run check:release
       - run: npm run build
-      - name: Package artifacts & checksums
+      - name: Build single-file offline HTML
+        run: node scripts/build-standalone.mjs dist release-artifacts/Chronicle.html
+      - name: Write and verify checksums
         run: |
-          mkdir -p release-artifacts
-          cp dist/index.html release-artifacts/Chronicle.html
-          (cd release-artifacts && sha256sum Chronicle.html > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          node release.mjs --write-sums release-artifacts
+          node release.mjs --verify release-artifacts
       - uses: actions/upload-artifact@v4
         with:
           name: chronicle-release-artifacts
@@ -51,4 +54,4 @@ jobs:
           fi
           gh release create "$GITHUB_REF_NAME" release-artifacts/Chronicle.html release-artifacts/SHA256SUMS.txt \
             --title "Chronicle $GITHUB_REF_NAME" \
-            --notes "Browser-first technical preview release. Verify with sha256sum -c SHA256SUMS.txt."
+            --notes "Browser-first technical preview release. \`Chronicle.html\` is a single self-contained offline build (double-click to open, no server or network needed); \`SHA256SUMS.txt\` holds its SHA-256 checksum. Preview packs remain draft content pending independent educator and rights review. Verify with \`sha256sum -c SHA256SUMS.txt\`."

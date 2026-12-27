@@ -13,7 +13,12 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "validate:content": "node scripts/validate-content.mjs",
-    "capture:screenshots": "node scripts/capture-screenshots.mjs"
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "capture:screenshots": "node scripts/capture-screenshots.mjs",
+    "capture:brand": "node scripts/capture-brand.mjs",
+    "review:pack": "node scripts/build-review-pack.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "check:release": "node release.mjs --check"
   },
   "dependencies": {
     "react": "^19.0.0",
