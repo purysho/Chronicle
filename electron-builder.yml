@@ -68,6 +68,8 @@ linux:
   icon: build/icon.png
   executableName: chronicle
   category: Education
+  # Required by the .deb target (fpm); a role address, not a personal mailbox.
+  maintainer: "Chronicle contributors <purysho@users.noreply.github.com>"
   synopsis: Local-first historical reasoning environment
   description: Free, local-first historical reasoning environment for classrooms. Works offline with no accounts, telemetry or network calls.
   target:

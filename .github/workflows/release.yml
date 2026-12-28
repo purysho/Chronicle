@@ -59,7 +59,10 @@ jobs:
             build: npx electron-builder --win --publish never
             upload: |
               desktop-dist/Chronicle-Setup.exe
-          - os: macos-latest
+          # Intel runner on purpose: GitHub's arm64 macos-latest pool is often
+          # capacity-constrained (jobs sit unacquired for many minutes), while an
+          # Intel runner builds both the arm64 and x64 DMGs from the same config.
+          - os: macos-15-intel
             name: macos
             build: npx electron-builder --mac --publish never
             upload: |
@@ -85,6 +88,12 @@ jobs:
           path: release-artifacts
       - name: Prepare desktop app from the standalone build
         run: node scripts/prepare-desktop.mjs
+      # The .deb target shells out to fpm, which needs ar (binutils) and xz.
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils xz-utils
       # No code-signing certificates are configured. CSC_IDENTITY_AUTO_DISCOVERY
       # stops electron-builder from searching the macOS keychain for an identity.
       - name: Build desktop installers

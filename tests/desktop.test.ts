@@ -72,9 +72,11 @@ test('desktop: electron-builder config pins installers for Windows, macOS and Li
 test('desktop: release workflow builds on Windows, macOS and Linux and publishes after all jobs', () => {
   const workflow = read('.github/workflows/release.yml');
 
-  for (const runner of ['windows-latest', 'macos-latest', 'ubuntu-latest']) {
+  // macOS builds on the Intel runner: the arm64 macos-latest pool is capacity-constrained.
+  for (const runner of ['windows-latest', 'macos-15-intel', 'ubuntu-latest']) {
     assert.ok(workflow.includes(runner), `release.yml missing runner ${runner}`);
   }
+  assert.doesNotMatch(workflow, /os:\s*macos-latest/, 'release.yml should not depend on the arm64 macos-latest pool');
   for (const filename of DESKTOP_ARTIFACTS.map((a) => a.filename)) {
     assert.ok(workflow.includes(filename), `release.yml missing upload path for ${filename}`);
   }

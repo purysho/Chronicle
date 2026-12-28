@@ -33,7 +33,7 @@ All five wrap the **same** `Chronicle.html` produced by the web job (copied into
 
 Desktop shell (`desktop/main.cjs`): renderer sandboxed (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, no preload), loads only the bundled file, denies all permission requests except clipboard writes, refuses navigation and `window.open`, and opens `https://` links in the system browser. Packaging is defined in `electron-builder.yml`.
 
-The desktop installers are **built on `windows-latest`, `macos-latest` and `ubuntu-latest` runners** in `.github/workflows/release.yml` — they cannot be cross-built reliably from one machine, and they are never committed.
+The desktop installers are **built on `windows-latest`, `macos-15-intel` and `ubuntu-latest` runners** in `.github/workflows/release.yml` — they cannot be cross-built reliably from one machine, and they are never committed. The Intel macOS runner is used deliberately: GitHub's arm64 `macos-latest` pool is often capacity-constrained (jobs can sit unacquired for many minutes), and the Intel runner builds both the arm64 and x64 DMGs. The Linux `.deb` step needs `homepage`/`author` in `package.json` and a `linux.maintainer` — both are set.
 
 ### Download URLs (always the latest published Release)
 
@@ -89,7 +89,7 @@ node release.mjs --check               # assert README, docs, workflow, config, 
 2. Push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
 3. The **Release (web + desktop)** workflow:
    - `web`: verifies the tag, runs typecheck, content validation, unit tests and the contract check, builds `dist/`, writes `Chronicle.html`, writes and verifies `SHA256SUMS.txt`, uploads the `chronicle-web` artifact.
-   - `desktop` (matrix: `windows-latest`, `macos-latest`, `ubuntu-latest`): downloads `chronicle-web`, runs `node scripts/prepare-desktop.mjs`, runs `electron-builder` for that OS, and uploads the installer(s).
+   - `desktop` (matrix: `windows-latest`, `macos-15-intel`, `ubuntu-latest`): downloads `chronicle-web`, runs `node scripts/prepare-desktop.mjs`, runs `electron-builder` for that OS, and uploads the installer(s).
    - `publish` (tags only): downloads every artifact, runs `release.mjs --append-sums` so `SHA256SUMS.txt` covers the desktop installers too, runs `release.mjs --verify`, then creates one GitHub Release. It refuses to overwrite an existing Release.
 
 `workflow_dispatch` runs the whole matrix without publishing — download the `chronicle-web` and `chronicle-desktop-*` workflow artifacts if you need candidate files.

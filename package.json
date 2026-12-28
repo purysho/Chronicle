@@ -5,6 +5,12 @@
   "type": "module",
   "description": "Free, local-first historical reasoning environment for classrooms. Understand the past. Build the argument.",
   "license": "MIT",
+  "author": "Chronicle contributors",
+  "homepage": "https://purysho.github.io/Chronicle/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/purysho/Chronicle.git"
+  },
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite",
