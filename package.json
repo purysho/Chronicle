@@ -1,6 +1,6 @@
 {
   "name": "chronicle",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "Free, local-first historical reasoning environment for classrooms. Understand the past. Build the argument.",
@@ -36,13 +36,13 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.4.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
-    "typescript": "^5.7.3",
-    "vite": "^6.1.0"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

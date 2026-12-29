@@ -30,7 +30,7 @@ Chronicle is designed for classroom projectors, keyboard-only navigation and scr
 
 ## Known limits (honest status)
 
-- A formal **WCAG 2.2 AA audit with real screen readers (NVDA, VoiceOver) has not yet been completed** for `v0.1.0`. The checklist above is the script for that audit; results will be recorded here when done.
+- A formal **WCAG 2.2 AA audit with real screen readers (NVDA, VoiceOver) has not yet been completed** for `v0.1.4`. The checklist above is the script for that audit; results will be recorded here when done.
 - Automated contrast checks cover the palette tokens, not every dynamic badge combination.
 - The accessible timeline uses positioned bars inside a labelled track; screen reader users get the same information from the adjacent text dates, not from the bars.
 - The review pack (`docs/review/preview-review-pack.html`) is a print document for adults and has not been screen-reader audited.

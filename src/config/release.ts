@@ -4,7 +4,7 @@
  * Mirrored by: .github/workflows/release.yml, electron-builder.yml, release.mjs,
  * docs/release.md, README.md (download badges) and tests/release-contract.test.ts.
  */
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.1.4';
 export const APP_NAME = 'Chronicle';
 export const REPO_SLUG = 'purysho/Chronicle';
 export const REPO_URL = `https://github.com/${REPO_SLUG}`;

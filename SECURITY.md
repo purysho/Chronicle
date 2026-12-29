@@ -14,7 +14,7 @@ Chronicle is a zero-backend, local-first web application. There is no server, no
 ## Reporting a vulnerability
 
 - Open a private **security advisory** on GitHub (<https://github.com/purysho/Chronicle/security/advisories/new>) or contact the maintainer directly through the repository profile. Do not open a public issue for an exploitable problem.
-- Include the affected version (`v0.1.0`), the route or file, and reproduction steps.
+- Include the affected version (`v0.1.4`), the route or file, and reproduction steps.
 - **Do not include student personal data, real names, backups or other people's credentials** in a report. Redact or use synthetic data.
 - This is a volunteer preview project: no response-time SLA is claimed, but reports will be acknowledged and recorded in `CHANGELOG.md` once fixed.
 

@@ -4,7 +4,7 @@ Per `CH-SRS-001` §15.1 and the Purysho shipping playbook. Chronicle is a local-
 
 - **Repository:** [`purysho/Chronicle`](https://github.com/purysho/Chronicle)
 - **Live web app (PWA):** <https://purysho.github.io/Chronicle/>
-- **Version:** `0.1.0` (technical preview — not yet certified classroom-ready)
+- **Version:** `0.1.4` (technical preview — not yet certified classroom-ready)
 - **Workflow policy:** `workflow_dispatch` builds candidate artifacts only; only a `v*` tag matching `package.json` publishes a GitHub Release.
 - **Refuse overwrite:** Existing tags/releases are never silently overwritten.
 - **Signing:** none. No code-signing certificate is configured for any platform; no signature is claimed anywhere.
@@ -45,7 +45,7 @@ The desktop installers are **built on `windows-latest`, `macos-15-intel` and `ub
 - <https://github.com/purysho/Chronicle/releases/latest/download/Chronicle-linux-x64.deb>
 - <https://github.com/purysho/Chronicle/releases/latest/download/SHA256SUMS.txt>
 
-If a link returns **404**, no `v0.1.0` Release has been published yet (or it is still publishing). Use the live web app in the meantime, or build locally: `npm run build && npm run build:standalone` for `Chronicle.html`, then `npm run desktop:prepare && npm run desktop:pack` on the matching OS for a desktop build.
+If a link returns **404**, no `v0.1.4` Release has been published yet (or it is still publishing). Use the live web app in the meantime, or build locally: `npm run build && npm run build:standalone` for `Chronicle.html`, then `npm run desktop:prepare && npm run desktop:pack` on the matching OS for a desktop build.
 
 ## Ways to get Chronicle
 
@@ -86,7 +86,7 @@ node release.mjs --check               # assert README, docs, workflow, config, 
 ## Publishing a release (maintainer)
 
 1. Confirm `package.json` `version` (and `APP_VERSION` in `src/config/release.ts`) match — `npm test` fails if they drift. If you bump the version, also run `npm run review:pack` and commit the regenerated review pack.
-2. Push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
+2. Push a tag: `git tag v0.1.4 && git push origin v0.1.4`.
 3. The **Release (web + desktop)** workflow:
    - `web`: verifies the tag, runs typecheck, content validation, unit tests and the contract check, builds `dist/`, writes `Chronicle.html`, writes and verifies `SHA256SUMS.txt`, uploads the `chronicle-web` artifact.
    - `desktop` (matrix: `windows-latest`, `macos-15-intel`, `ubuntu-latest`): downloads `chronicle-web`, runs `node scripts/prepare-desktop.mjs`, runs `electron-builder` for that OS, and uploads the installer(s).

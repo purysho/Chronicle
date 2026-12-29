@@ -71,14 +71,14 @@ Project a frozen revision for the whole class. The screen shows a "No student da
 
 ## Install & offline (Help panel)
 
-The bottom of **Help** has the one-click install and offline panel: install as a PWA, open the live site, download the Windows, macOS (Apple silicon / Intel) and Linux (AppImage / `.deb`) installers, download `Chronicle.html` / `SHA256SUMS.txt` (all release links return 404 until the `v0.1.0` Release is published), open the source in GitHub Desktop, fork, or copy the `git clone` command. The desktop installers are unsigned builds produced by GitHub Actions; nothing on the page is code-signed.
+The bottom of **Help** has the one-click install and offline panel: install as a PWA, open the live site, download the Windows, macOS (Apple silicon / Intel) and Linux (AppImage / `.deb`) installers, download `Chronicle.html` / `SHA256SUMS.txt` (all release links return 404 until the `v0.1.4` Release is published), open the source in GitHub Desktop, fork, or copy the `git clone` command. The desktop installers are unsigned builds produced by GitHub Actions; nothing on the page is code-signed.
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
 | The install button does not appear | Install prompts appear only in Chromium-based browsers over HTTPS (or localhost). Use the address-bar install icon, or Share → Add to Home Screen on iPhone/iPad, or `Chronicle.html`. |
-| A download link returns 404 | The `v0.1.0` Release has not been published yet (or it is still publishing). Use the live web app, build `Chronicle.html` locally with `npm run build && npm run build:standalone`, or build a desktop installer on your own computer with `npm run desktop:prepare && npm run desktop:pack`. |
+| A download link returns 404 | The `v0.1.4` Release has not been published yet (or it is still publishing). Use the live web app, build `Chronicle.html` locally with `npm run build && npm run build:standalone`, or build a desktop installer on your own computer with `npm run desktop:prepare && npm run desktop:pack`. |
 | Windows shows "Windows protected your PC" when I run `Chronicle-Setup.exe` | The installer is unsigned. Compare its SHA-256 with `SHA256SUMS.txt` from the same Release, then choose **More info → Run anyway**. |
 | macOS says Chronicle cannot be opened or is damaged | The app is unsigned and quarantined. Right-click (Control-click) **Chronicle → Open**, confirm **Open**, or allow it in **System Settings → Privacy & Security**. |
 | The Linux AppImage does not start | On Ubuntu 24.04+ install `libfuse2t64` (or `libfuse2` on 22.04), or use the `.deb` package instead, which installs into the applications menu. |

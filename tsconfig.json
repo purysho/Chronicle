@@ -13,7 +13,11 @@
     "noEmit": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    // TypeScript 7 no longer auto-includes every @types package; tests import
+    // node: builtins, so @types/node is listed explicitly. Vite's asset types
+    // (e.g. `*.css`) come from the reference in src/vite-env.d.ts.
+    "types": ["node"]
   },
   "include": ["src", "tests"]
 }

@@ -2,7 +2,7 @@
 
 All notable changes to Chronicle are recorded here. Versions follow [Semantic Versioning](https://semver.org/); the project stays below `1.0.0` while preview packs remain unreviewed.
 
-## [Unreleased]
+## 0.1.4 (technical preview) — 2026-12-28
 
 ### Added — Axiom-parity presentation & one-click install
 
@@ -23,6 +23,9 @@ All notable changes to Chronicle are recorded here. Versions follow [Semantic Ve
 - Pages workflow touches `dist/.nojekyll` and uses a `pages` concurrency group.
 - Release contract now covers the five desktop installers alongside `Chronicle.html`; `release.mjs --verify` accepts checksum files that list extra files, and `--append-sums` adds the desktop installers' hashes in the publish job so one `SHA256SUMS.txt` covers every Release asset.
 - `package.json` gains `"main": "desktop/main.cjs"`, scripts `desktop:prepare`, `desktop:pack`, `test:desktop`, and devDependencies `electron` and `electron-builder` (web app runtime dependencies are unchanged).
+- **Toolchain upgrade (devDependencies only):** Vite 8.4.6, `@vitejs/plugin-react` 6.4.0, TypeScript 7.1.2 and `@types/node` 26.6.12 — one compatible set replacing the separate, conflicting Dependabot bumps. TypeScript 7 no longer auto-includes every `@types` package and enables `noUncheckedSideEffectImports`, so `tsconfig.json` now lists `"types": ["node"]` and `src/vite-env.d.ts` references `vite/client` for `*.css` imports. Runtime dependencies (`react`, `react-dom`) are unchanged.
+- **Version aligned to `0.1.4`** in `package.json`, the lockfile and `src/config/release.ts`; the in-app preview banner and footer now read `APP_VERSION` instead of a hard-coded string, and the review pack was regenerated for the new version.
+- **GitHub Actions bumped** to the versions Dependabot proposed — `actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7`, `actions/upload-pages-artifact@v5` — removing the "Node.js 20 is deprecated" runner warnings.
 
 ## 0.1.0 (technical preview) — 2026-12-26
 

@@ -1,4 +1,4 @@
-# Classroom pilot kit (v0.1.0 technical preview)
+# Classroom pilot kit (v0.1.4 technical preview)
 
 This kit is for a teacher who wants to try Chronicle with one class before the preview packs are reviewed. It assumes **no accounts, no student logins and no network dependency** — the app runs from the live PWA, the single-file offline HTML, or a USB stick.
 

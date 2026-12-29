@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { compileAssignment } from '../content/compiler.ts';
 import { OFFICIAL_PREVIEW_PACKS } from '../content/registry.ts';
+import { APP_VERSION } from '../config/release.ts';
 import {
   clearAllDataAsync,
   loadImportedResponses,
@@ -300,7 +301,7 @@ export function App() {
       <div className="status-strip no-print">
         <div className="status-strip-inner">
           <span>
-            <strong>Technical preview v0.1.0</strong> — CH-P001 &amp; CH-P002 are draft preview packs (not yet certified classroom-ready).
+            <strong>Technical preview v{APP_VERSION}</strong> — CH-P001 &amp; CH-P002 are draft preview packs (not yet certified classroom-ready).
           </span>
           <span className="mono">Storage: {backendLabel} · No accounts · Zero tracking</span>
         </div>
@@ -387,7 +388,7 @@ export function App() {
 
       <footer className="app-footer no-print">
         <div className="app-footer-inner">
-          <span>Chronicle v0.1.0-draft · Free, local-first historical reasoning environment</span>
+          <span>Chronicle v{APP_VERSION}-draft · Free, local-first historical reasoning environment</span>
           <span>No ads · No subscriptions · No automated essay grading</span>
         </div>
       </footer>
